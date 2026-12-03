@@ -1,0 +1,44 @@
+name: PR
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup
+      - name: Build Android, Windows and Mac Catalyst
+        run: dotnet build UsbSerial.Maui.slnx -c Release "-p:AndroidSdkDirectory=$env:ANDROID_SDK_ROOT"
+
+  format:
+    name: Format
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ./.github/actions/setup
+      - name: Restore
+        run: dotnet restore UsbSerial.Maui.slnx
+      - name: Check formatting
+        run: dotnet format UsbSerial.Maui.slnx --no-restore --verify-no-changes
+
+  commits:
+    name: Conventional commits
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: wagoid/commitlint-github-action@v6
