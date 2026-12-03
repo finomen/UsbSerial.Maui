@@ -17,7 +17,7 @@
         <WarningsAsErrors>$(WarningsAsErrors);CS1591;CS1573;CS1572;CS1574;CS1734</WarningsAsErrors>
 
         <PackageId>UsbSerial.Maui</PackageId>
-        <Version>0.1.0</Version>
+        <Version>0.1.1</Version>
         <Description>Cross-platform USB serial (FTDI, CP210x, CH34x, Prolific, CDC-ACM) access for .NET MAUI apps on Android, Windows and Mac Catalyst: device enumeration, configurable open and async read/write.</Description>
         <PackageTags>maui;usb;serial;serialport;ftdi;cp210x;ch340;cdc-acm;android;windows;maccatalyst</PackageTags>
         <PackageReadmeFile>README.md</PackageReadmeFile>
