@@ -1,0 +1,24 @@
+name: Set up .NET MAUI build
+description: Installs the .NET SDK, JDK, MAUI workload and Android SDK platform needed to build all target frameworks.
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-dotnet@v5
+      with:
+        dotnet-version: 11.0.x
+
+    - uses: actions/setup-java@v5
+      with:
+        distribution: temurin
+        java-version: 21
+
+    - name: Install MAUI workload
+      shell: pwsh
+      run: dotnet workload install maui
+
+    - name: Install Android SDK platform
+      shell: pwsh
+      run: >
+        dotnet build UsbSerial.Maui/UsbSerial.Maui.csproj -t:InstallAndroidDependencies -f net11.0-android
+        "-p:AndroidSdkDirectory=$env:ANDROID_SDK_ROOT" -p:AcceptAndroidSdkLicenses=True
